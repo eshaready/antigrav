@@ -36,9 +36,11 @@ public class ArrowKeyMovement : MonoBehaviour
         currently_jumping = true;
         if (AntiGravity.reverse_gravity)
         {
+            //Debug.Log("Trying to jump down!");
             rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed);
         } else
         {
+            //Debug.Log("Trying to jump up!");
             rb.velocity = new Vector2(rb.velocity.x, jumpSpeed);
         }
     }

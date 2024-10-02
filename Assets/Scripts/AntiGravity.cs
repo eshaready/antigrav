@@ -9,6 +9,11 @@ public class AntiGravity : MonoBehaviour
     public static bool reverse_gravity = false;
     bool currently_changing_gravity;
 
+    private void Awake()
+    {
+        Physics.gravity = new Vector3(0, -20, 0);
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -19,7 +24,7 @@ public class AntiGravity : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !currently_changing_gravity)
+        if (Input.GetKeyDown(KeyCode.Space) && !currently_changing_gravity && transform.CompareTag("Player"))
         {
             currently_changing_gravity = true;
             Physics.gravity = -current_gravity;
@@ -30,8 +35,9 @@ public class AntiGravity : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.transform.CompareTag("Ground"))
+        if (collision.transform.CompareTag("Ground") && transform.CompareTag("Player"))
         {
+            //Debug.Log("Gravity is no longer changing");
             currently_changing_gravity = false;
         }
     }
