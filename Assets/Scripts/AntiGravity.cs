@@ -24,7 +24,7 @@ public class AntiGravity : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !currently_changing_gravity && transform.CompareTag("Player"))
+        if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) && !currently_changing_gravity && transform.CompareTag("Player"))
         {
             currently_changing_gravity = true;
             Physics.gravity = -current_gravity;

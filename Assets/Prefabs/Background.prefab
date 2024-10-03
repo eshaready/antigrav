@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8619433016265439172}
   - component: {fileID: 1656703530780409196}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

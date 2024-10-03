@@ -7,11 +7,14 @@ public class ArrowKeyMovement : MonoBehaviour
     Rigidbody rb;
     public float movementSpeed = 3f;
     public float jumpSpeed = 1f;
+    public float maxSpeed = 5f;
     bool currently_jumping;
 
     // Start is called before the first frame update
     void Start()
     {
+        Debug.Log("Arrow key movement starting up");
+        currently_jumping = false;
         rb = GetComponent<Rigidbody>();
     }
 
@@ -19,7 +22,7 @@ public class ArrowKeyMovement : MonoBehaviour
     void Update()
     {
         UpdateHorizontal();
-        if ((Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && !currently_jumping)
+        if (Input.GetKeyDown(KeyCode.Space) && !currently_jumping)
         {
             Jump();
         }
@@ -28,7 +31,15 @@ public class ArrowKeyMovement : MonoBehaviour
     void UpdateHorizontal()
     {
         float horizontal_input = Input.GetAxisRaw("Horizontal");
-        rb.velocity = new Vector2(horizontal_input * movementSpeed, rb.velocity.y);
+        float horizontal_velocity = rb.velocity.x + horizontal_input * movementSpeed;
+        if (horizontal_velocity > maxSpeed)
+        {
+            horizontal_velocity = maxSpeed;
+        } else if (horizontal_velocity < maxSpeed * -1)
+        {
+            horizontal_velocity = maxSpeed * -1;
+        }
+        rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
     void Jump()
@@ -47,6 +58,7 @@ public class ArrowKeyMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        //Debug.Log("Player ran into " + collision.gameObject);
         if (collision.transform.CompareTag("Ground"))
         {
             currently_jumping = false;

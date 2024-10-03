@@ -2,33 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//https://stackoverflow.com/questions/24493395/move-a-game-object-between-two-positions-in-a-sin-wave thank you to this guy
+
 public class PushPlatform : MonoBehaviour
 {
     Rigidbody rb;
+    float elapsedTime;
+    Vector3 basePosition;
+    bool playerTouched;
+
     // Start is called before the first frame update
     void Start()
     {
-        StartCoroutine(Float());
         rb = GetComponent<Rigidbody>();
+        elapsedTime = 0f;
+        basePosition = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-    }
-
-    IEnumerator Float()
-    {
-        float t = 0f;
-        int dir = 1;
-        while(true)
+        if (!playerTouched)
         {
-            t += Time.deltaTime;
-            Vector3 new_pos = transform.position + new Vector3(0, -0.3f * dir, 0);
-            transform.position = Vector3.Lerp(transform.position,new_pos, t/0.3f);
-            dir = -dir;
-            //yield return new WaitForSeconds(0.3f);
+            elapsedTime += Time.deltaTime;
+            float sineValue = Mathf.Sin(2.0f * Mathf.PI * 1.0f * elapsedTime);
+            transform.position = basePosition + (basePosition + new Vector3(0, 0.3f, 0) - basePosition) * 0.5f * sineValue;
         }
     }
 
@@ -36,11 +34,14 @@ public class PushPlatform : MonoBehaviour
     {
         if (collision.transform.CompareTag("Player"))
         {
-           rb.useGravity = true;
-        } else
+            playerTouched = true;
+            rb.useGravity = true;
+        } else if (collision.transform.CompareTag("Enemy"))
         {
             rb.useGravity = false;
             rb.velocity = Vector3.zero;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+            basePosition = transform.position;
         }
     }
 
@@ -48,5 +49,7 @@ public class PushPlatform : MonoBehaviour
     {
         rb.useGravity = false;
         rb.velocity = Vector3.zero;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+        basePosition = transform.position;
     }
 }
