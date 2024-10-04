@@ -22,6 +22,7 @@ public class EnemyCollision : MonoBehaviour
         if (other.transform.CompareTag("Enemy"))
         {
             StartCoroutine(GetHitAnimation());
+            GetComponent<ArrowKeyMovement>().currently_jumping = false;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
@@ -31,6 +32,7 @@ public class EnemyCollision : MonoBehaviour
         if (collision.transform.CompareTag("Enemy"))
         {
             StartCoroutine(GetHitAnimation());
+            GetComponent<ArrowKeyMovement>().currently_jumping = false;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

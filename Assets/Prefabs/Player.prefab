@@ -163,6 +163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movementSpeed: 3
   jumpSpeed: 12
+  maxSpeed: 4.5
 --- !u!114 &7041425937692086124
 MonoBehaviour:
   m_ObjectHideFlags: 0

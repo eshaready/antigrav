@@ -12,6 +12,8 @@ public class AntiGravity : MonoBehaviour
     private void Awake()
     {
         Physics.gravity = new Vector3(0, -20, 0);
+        current_gravity = Physics.gravity;
+        reverse_gravity = false;
     }
 
     // Start is called before the first frame update

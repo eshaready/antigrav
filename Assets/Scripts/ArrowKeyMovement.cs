@@ -8,12 +8,16 @@ public class ArrowKeyMovement : MonoBehaviour
     public float movementSpeed = 3f;
     public float jumpSpeed = 1f;
     public float maxSpeed = 5f;
-    bool currently_jumping;
+    public bool currently_jumping;
+
+    private void Awake()
+    {
+        currently_jumping = false;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        Debug.Log("Arrow key movement starting up");
         currently_jumping = false;
         rb = GetComponent<Rigidbody>();
     }
@@ -26,6 +30,10 @@ public class ArrowKeyMovement : MonoBehaviour
         {
             Jump();
         }
+        //else if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    Debug.Log("trying to jump but failing");
+        //}
     }
 
     void UpdateHorizontal()
