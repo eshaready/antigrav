@@ -956,7 +956,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8487731733537222235, guid: 2cff7792a8d0c40dd8819fcfe4e2fd3e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.09
+      value: -1.67
       objectReference: {fileID: 0}
     - target: {fileID: 8487731733537222235, guid: 2cff7792a8d0c40dd8819fcfe4e2fd3e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1246,6 +1246,18 @@ PrefabInstance:
     - target: {fileID: 3601524336198287100, guid: 748135a18d371493c96838830fd0dd42, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512786226581933927, guid: 748135a18d371493c96838830fd0dd42, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512786226581933927, guid: 748135a18d371493c96838830fd0dd42, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512786226581933927, guid: 748135a18d371493c96838830fd0dd42, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.78
       objectReference: {fileID: 0}
     - target: {fileID: 5512786226581933927, guid: 748135a18d371493c96838830fd0dd42, type: 3}
       propertyPath: m_LocalPosition.x

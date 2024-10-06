@@ -10,11 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 5512786226581933927}
   - component: {fileID: 2232879071387461778}
-  - component: {fileID: 2521411543053997951}
   - component: {fileID: 321135350066019906}
   - component: {fileID: 1000646119673666292}
   - component: {fileID: 4496013428587763332}
   - component: {fileID: 7041425937692086124}
+  - component: {fileID: 8037959072114698676}
+  - component: {fileID: 5220363239683491986}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -32,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.61, y: 0, z: 0}
-  m_LocalScale: {x: 0.52, y: 0.52, z: 0.52}
+  m_LocalScale: {x: 1.98, y: 1.98, z: 1.98}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -1573402804, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -89,27 +90,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!135 &2521411543053997951
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3601524336198287100}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &321135350066019906
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -164,6 +144,7 @@ MonoBehaviour:
   movementSpeed: 3
   jumpSpeed: 12
   maxSpeed: 4.5
+  on_ground: 0
 --- !u!114 &7041425937692086124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,3 +157,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78894fbcf51cf49ed82e9b53dce92fb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &8037959072114698676
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601524336198287100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.31999996, y: 0.44999996, z: 0.19999999}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5220363239683491986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601524336198287100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301fe284335c6477c8bd9ad5109cedbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rightNormalSprites:
+  - {fileID: -1573402804, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: 1898975916, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  leftNormalSprites:
+  - {fileID: -458872740, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: -1312270608, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  rightReverseSprites:
+  - {fileID: 1512659659, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: -1387113862, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  leftReverseSprites:
+  - {fileID: 62023405, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: -810818000, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  ballSprites:
+  - {fileID: 396901064, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: -936726669, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: 2063135485, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}
+  - {fileID: -1125911139, guid: fa2b3f93b4f8643139aaacb4562f7f13, type: 3}

@@ -28,6 +28,7 @@ public class AntiGravity : MonoBehaviour
     {
         if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) && !currently_changing_gravity && transform.CompareTag("Player"))
         {
+            EventBus.Publish<GravityChangingEvent>(new GravityChangingEvent(false));
             currently_changing_gravity = true;
             Physics.gravity = -current_gravity;
             current_gravity = -current_gravity;
@@ -40,6 +41,7 @@ public class AntiGravity : MonoBehaviour
         if (collision.transform.CompareTag("Ground") && transform.CompareTag("Player"))
         {
             //Debug.Log("Gravity is no longer changing");
+            EventBus.Publish<GravityChangingEvent>(new GravityChangingEvent(true));
             currently_changing_gravity = false;
         }
     }

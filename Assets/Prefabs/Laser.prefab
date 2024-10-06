@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6584236784992335676}
   m_Layer: 0
   m_Name: Square
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -104,8 +104,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1.0000002, z: 0.19999999}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.0000002, y: 1.4123795, z: 0.19999999}
+  m_Center: {x: 1.4845756e-16, y: -0.014384462, z: 0}
 --- !u!1 &5580821139723116897
 GameObject:
   m_ObjectHideFlags: 0
@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 3601154544021070529}
   m_Layer: 0
   m_Name: Square (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -210,8 +210,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1.0000002, z: 0.19999999}
-  m_Center: {x: -0.0000038146973, y: 0.0000038146973, z: 0}
+  m_Size: {x: 1.0000002, y: 1.3016804, z: 0.19999999}
+  m_Center: {x: -0.000003835563, y: 0.011911838, z: 0}
 --- !u!1 &6985848456637561953
 GameObject:
   m_ObjectHideFlags: 0

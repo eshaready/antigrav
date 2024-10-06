@@ -11,3 +11,13 @@ public class LevelCompleteEvent
         level = _level;
     }
 }
+
+public class GravityChangingEvent
+{
+    public bool done_changing;
+
+    public GravityChangingEvent(bool _done_changing)
+    {
+        done_changing = _done_changing;
+    }
+}

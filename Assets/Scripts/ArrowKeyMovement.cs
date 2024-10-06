@@ -8,17 +8,19 @@ public class ArrowKeyMovement : MonoBehaviour
     public float movementSpeed = 3f;
     public float jumpSpeed = 1f;
     public float maxSpeed = 5f;
-    public bool currently_jumping;
+    public bool on_ground;
+    bool jumping;
+    bool stopjumping;
 
     private void Awake()
     {
-        currently_jumping = false;
+        on_ground = false;
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        currently_jumping = false;
+        on_ground = false;
         rb = GetComponent<Rigidbody>();
     }
 
@@ -26,14 +28,47 @@ public class ArrowKeyMovement : MonoBehaviour
     void Update()
     {
         UpdateHorizontal();
-        if (Input.GetKeyDown(KeyCode.Space) && !currently_jumping)
+        if (Input.GetKeyDown(KeyCode.Space) && on_ground)
         {
-            Jump();
+            jumping = true;
         }
-        //else if (Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    Debug.Log("trying to jump but failing");
-        //}
+        if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
+        {
+            stopjumping = true;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (jumping)
+        {
+            if (AntiGravity.reverse_gravity)
+            {
+                rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed);
+            }
+            else
+            {
+                rb.velocity = new Vector2(rb.velocity.x, jumpSpeed);
+            }
+            jumping = false;
+        } else if (stopjumping)
+        {
+            if (AntiGravity.reverse_gravity)
+            {
+                if (rb.velocity.y < -jumpSpeed/2)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed / 2);
+                }
+            }
+            else
+            {
+                if (rb.velocity.y > jumpSpeed/2)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, jumpSpeed / 2);
+                }
+            }
+            stopjumping = false;
+        }
     }
 
     void UpdateHorizontal()
@@ -50,26 +85,21 @@ public class ArrowKeyMovement : MonoBehaviour
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
-    void Jump()
-    {
-        currently_jumping = true;
-        if (AntiGravity.reverse_gravity)
-        {
-            //Debug.Log("Trying to jump down!");
-            rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed);
-        } else
-        {
-            //Debug.Log("Trying to jump up!");
-            rb.velocity = new Vector2(rb.velocity.x, jumpSpeed);
-        }
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         //Debug.Log("Player ran into " + collision.gameObject);
         if (collision.transform.CompareTag("Ground"))
         {
-            currently_jumping = false;
+            on_ground = true;
+            jumping = false;
+        }
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (collision.transform.CompareTag("Ground"))
+        {
+            on_ground = false;
         }
     }
 }
