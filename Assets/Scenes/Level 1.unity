@@ -1322,13 +1322,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4097377834824793594, guid: fed0ee2ed6d354491a7ff177c4439965, type: 3}
-      propertyPath: m_fontSize
-      value: 16
-      objectReference: {fileID: 0}
-    - target: {fileID: 4097377834824793594, guid: fed0ee2ed6d354491a7ff177c4439965, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 16
+    - target: {fileID: 3802097701891733307, guid: fed0ee2ed6d354491a7ff177c4439965, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9101714322995057896, guid: fed0ee2ed6d354491a7ff177c4439965, type: 3}
       propertyPath: nextScene
