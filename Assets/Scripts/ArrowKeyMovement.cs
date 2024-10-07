@@ -30,10 +30,12 @@ public class ArrowKeyMovement : MonoBehaviour
         UpdateHorizontal();
         if (Input.GetKeyDown(KeyCode.Space) && on_ground)
         {
+            EventBus.Publish<JumpEvent>(new JumpEvent(true));
             jumping = true;
         }
         if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
         {
+            EventBus.Publish<JumpEvent>(new JumpEvent(false));
             stopjumping = true;
         }
     }

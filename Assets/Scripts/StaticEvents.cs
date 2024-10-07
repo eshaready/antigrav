@@ -21,3 +21,13 @@ public class GravityChangingEvent
         done_changing = _done_changing;
     }
 }
+
+public class JumpEvent
+{
+    public bool currently_jumping;
+
+    public JumpEvent(bool _currently_jumping)
+    {
+        currently_jumping = _currently_jumping;
+    }
+}

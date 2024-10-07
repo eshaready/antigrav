@@ -28,6 +28,24 @@ public class PushPlatform : MonoBehaviour
             float sineValue = Mathf.Sin(2.0f * Mathf.PI * 1.0f * elapsedTime);
             transform.position = basePosition + (basePosition + new Vector3(0, 0.3f, 0) - basePosition) * 0.5f * sineValue;
         }
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, Vector2.down, out hit, 0.2f))
+        {
+            if (hit.collider.CompareTag("Enemy"))
+            {
+                Halt();
+            }
+        }
+    }
+
+    void Halt()
+    {
+        rb.useGravity = false;
+        //rb.velocity = Vector3.zero;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+        rb.isKinematic = true;
+        basePosition = transform.position;
+
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -38,18 +56,15 @@ public class PushPlatform : MonoBehaviour
             rb.useGravity = true;
         } else if (collision.transform.CompareTag("Enemy"))
         {
-            rb.useGravity = false;
-            rb.velocity = Vector3.zero;
-            rb.constraints = RigidbodyConstraints.FreezeAll;
-            basePosition = transform.position;
+            Halt();
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        rb.useGravity = false;
-        rb.velocity = Vector3.zero;
-        rb.constraints = RigidbodyConstraints.FreezeAll;
-        basePosition = transform.position;
+        if (other.transform.CompareTag("Enemy"))
+        {
+            Halt();
+        }
     }
 }

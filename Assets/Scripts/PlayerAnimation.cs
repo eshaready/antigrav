@@ -7,12 +7,17 @@ public class PlayerAnimation : MonoBehaviour
     Rigidbody rb;
     SpriteRenderer sr;
     Subscription<GravityChangingEvent> gravityChangingEvent;
+    Subscription<JumpEvent> jumpEvent;
 
     public List<Sprite> rightNormalSprites;
     public List<Sprite> leftNormalSprites;
     public List<Sprite> rightReverseSprites;
     public List<Sprite> leftReverseSprites;
     public List<Sprite> ballSprites;
+    public List<Sprite> rightNormalJump;
+    public List<Sprite> leftNormalJump;
+    public List<Sprite> rightReverseJump;
+    public List<Sprite> leftReverseJump;
     List<Sprite> currentSprites;
 
     bool changing_gravity;
@@ -26,6 +31,7 @@ public class PlayerAnimation : MonoBehaviour
         changing_gravity = false;
         currentSprites = rightNormalSprites;
         gravityChangingEvent = EventBus.Subscribe<GravityChangingEvent>(GravityChangeAnimations);
+        jumpEvent = EventBus.Subscribe<JumpEvent>(JumpAnimations);
         animate = StartCoroutine(Animate());
     }
 
@@ -34,21 +40,32 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (!changing_gravity)
         {
-            if (rb.velocity.x >= 0 && !AntiGravity.reverse_gravity)
+            if (!AntiGravity.reverse_gravity)
             {
-                currentSprites = rightNormalSprites;
-            }
-            else if (rb.velocity.x < 0 && !AntiGravity.reverse_gravity)
+                if (rb.velocity.x > 0)
+                {
+                    currentSprites = rightNormalSprites;
+                }
+                else if (rb.velocity.x < -0)
+                {
+                    currentSprites = leftNormalSprites;
+                }
+                else
+                {
+                    currentSprites = new List<Sprite>() { currentSprites[0] };
+                }
+            } else
             {
-                currentSprites = leftNormalSprites;
-            }
-            else if (rb.velocity.x >= 0 && AntiGravity.reverse_gravity)
-            {
-                currentSprites = rightReverseSprites;
-            }
-            else if (rb.velocity.x < 0 && AntiGravity.reverse_gravity)
-            {
-                currentSprites = leftReverseSprites;
+                if (rb.velocity.x > 0)
+                {
+                    currentSprites = rightReverseSprites;
+                } else if (rb.velocity.x < 0)
+                {
+                    currentSprites = leftReverseSprites;
+                } else
+                {
+                    currentSprites = new List<Sprite>() { currentSprites[0] };
+                }
             }
         }
     }
@@ -74,6 +91,61 @@ public class PlayerAnimation : MonoBehaviour
         } else
         {
             changing_gravity = false;
+        }
+    }
+
+    void JumpAnimations(JumpEvent e)
+    {
+        if (e.currently_jumping)
+        {
+            if (rb.velocity.x >= 0 && !AntiGravity.reverse_gravity)
+            {
+                currentSprites = rightNormalJump;
+            }
+            else if (rb.velocity.x < 0 && !AntiGravity.reverse_gravity)
+            {
+                currentSprites = leftNormalJump;
+            }
+            else if (rb.velocity.x >= 0 && AntiGravity.reverse_gravity)
+            {
+                currentSprites = rightReverseJump;
+            }
+            else if (rb.velocity.x < 0 && AntiGravity.reverse_gravity)
+            {
+                currentSprites = leftReverseJump;
+            }
+        } else
+        {
+            if (!AntiGravity.reverse_gravity)
+            {
+                if (rb.velocity.x > 0)
+                {
+                    currentSprites = rightNormalSprites;
+                }
+                else if (rb.velocity.x < -0)
+                {
+                    currentSprites = leftNormalSprites;
+                }
+                else
+                {
+                    currentSprites = new List<Sprite>() { currentSprites[0] };
+                }
+            }
+            else
+            {
+                if (rb.velocity.x > 0)
+                {
+                    currentSprites = rightReverseSprites;
+                }
+                else if (rb.velocity.x < 0)
+                {
+                    currentSprites = leftReverseSprites;
+                }
+                else
+                {
+                    currentSprites = new List<Sprite>() { currentSprites[0] };
+                }
+            }
         }
     }
 }

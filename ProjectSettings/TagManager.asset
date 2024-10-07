@@ -8,6 +8,7 @@ TagManager:
   - Ground
   - Enemy
   - Ignore
+  - Collectible
   layers:
   - Default
   - TransparentFX
