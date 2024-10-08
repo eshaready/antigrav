@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 4496013428587763332}
   - component: {fileID: 7041425937692086124}
   - component: {fileID: 5220363239683491986}
-  - component: {fileID: 3575153281027369832}
   - component: {fileID: 3142834554180646315}
   m_Layer: 7
   m_Name: Player
@@ -195,18 +194,6 @@ MonoBehaviour:
   - {fileID: 294476605, guid: fa6b7d021c5ad46329a55322a18609d5, type: 3}
   leftReverseJump:
   - {fileID: 1838204240, guid: fa6b7d021c5ad46329a55322a18609d5, type: 3}
---- !u!114 &3575153281027369832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3601524336198287100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd7ad91abcee3447f9ff8691e68f1c55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!136 &3142834554180646315
 CapsuleCollider:
   m_ObjectHideFlags: 0

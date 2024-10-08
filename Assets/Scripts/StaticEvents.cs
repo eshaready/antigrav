@@ -12,6 +12,8 @@ public class LevelCompleteEvent
     }
 }
 
+public class DiedEvent { }
+
 public class GravityChangingEvent
 {
     public bool done_changing;

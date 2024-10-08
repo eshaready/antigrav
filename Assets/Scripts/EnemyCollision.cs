@@ -23,6 +23,7 @@ public class EnemyCollision : MonoBehaviour
         {
             StartCoroutine(GetHitAnimation());
             GetComponent<ArrowKeyMovement>().on_ground = false;
+            EventBus.Publish<DiedEvent>(new DiedEvent());
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
@@ -33,6 +34,7 @@ public class EnemyCollision : MonoBehaviour
         {
             StartCoroutine(GetHitAnimation());
             GetComponent<ArrowKeyMovement>().on_ground = false;
+            EventBus.Publish<DiedEvent>(new DiedEvent());
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
