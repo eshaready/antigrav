@@ -57,16 +57,16 @@ public class ArrowKeyMovement : MonoBehaviour
         {
             if (AntiGravity.reverse_gravity)
             {
-                if (rb.velocity.y < -jumpSpeed/2)
+                if (rb.velocity.y < -jumpSpeed/3)
                 {
-                    rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed / 2);
+                    rb.velocity = new Vector2(rb.velocity.x, -jumpSpeed / 3);
                 }
             }
             else
             {
-                if (rb.velocity.y > jumpSpeed/2)
+                if (rb.velocity.y > jumpSpeed/3)
                 {
-                    rb.velocity = new Vector2(rb.velocity.x, jumpSpeed / 2);
+                    rb.velocity = new Vector2(rb.velocity.x, jumpSpeed / 3);
                 }
             }
             stopjumping = false;

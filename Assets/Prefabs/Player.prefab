@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7041425937692086124}
   - component: {fileID: 5220363239683491986}
   - component: {fileID: 3575153281027369832}
-  - component: {fileID: 4995912600638220298}
+  - component: {fileID: 3142834554180646315}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -207,8 +207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd7ad91abcee3447f9ff8691e68f1c55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!135 &4995912600638220298
-SphereCollider:
+--- !u!136 &3142834554180646315
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -225,6 +225,8 @@ SphereCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.22499998
+  serializedVersion: 2
+  m_Radius: 0.15999998
+  m_Height: 0.44999996
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
