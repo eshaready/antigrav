@@ -1,4 +1,11 @@
-https://www.dafont.com/nulshock.font for the font used!
-drew my own sprites
-Photo by <a href="https://unsplash.com/@vklemen?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Klemen Vrankar</a> on <a href="https://unsplash.com/photos/silhouette-of-man-looking-at-milky-way-lcT_p8kLCsc?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+- font from https://www.dafont.com/nulshock.font 
+- I drew my own sprites
+- background stars from https://unsplash.com/photos/silhouette-of-man-looking-at-milky-way-lcT_p8kLCsc 
+- sounds from:
+	- https://freesound.org/people/Jofae/sounds/368512/ 
+	- https://freesound.org/people/volivieri/sounds/37154/
+	- https://freesound.org/people/jivatma07/sounds/122255/
+	- https://freesound.org/people/BaggoNotes/sounds/720109/
+	- https://freesound.org/people/plasterbrain/sounds/351810/
+	- https://freesound.org/people/ryusa/sounds/531175/
 

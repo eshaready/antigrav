@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerAnimation : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class PlayerAnimation : MonoBehaviour
     SpriteRenderer sr;
     Subscription<GravityChangingEvent> gravityChangingEvent;
     Subscription<JumpEvent> jumpEvent;
+    Subscription<DiedEvent> diedEvent;
 
     public List<Sprite> rightNormalSprites;
     public List<Sprite> leftNormalSprites;
@@ -18,9 +20,11 @@ public class PlayerAnimation : MonoBehaviour
     public List<Sprite> leftNormalJump;
     public List<Sprite> rightReverseJump;
     public List<Sprite> leftReverseJump;
+    //public List<Sprite> deathSprites;
     List<Sprite> currentSprites;
 
     bool changing_gravity;
+    bool dead;
     Coroutine animate;
 
     // Start is called before the first frame update
@@ -29,16 +33,18 @@ public class PlayerAnimation : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         sr = GetComponent<SpriteRenderer>();
         changing_gravity = false;
+        dead = false;
         currentSprites = rightNormalSprites;
         gravityChangingEvent = EventBus.Subscribe<GravityChangingEvent>(GravityChangeAnimations);
         jumpEvent = EventBus.Subscribe<JumpEvent>(JumpAnimations);
+        diedEvent = EventBus.Subscribe<DiedEvent>(DeathAnimations);
         animate = StartCoroutine(Animate());
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!changing_gravity)
+        if (!changing_gravity & !dead)
         {
             if (!AntiGravity.reverse_gravity)
             {
@@ -147,5 +153,11 @@ public class PlayerAnimation : MonoBehaviour
                 }
             }
         }
+    }
+
+    void DeathAnimations(DiedEvent e)
+    {
+        dead = true;
+        StopCoroutine(animate);
     }
 }

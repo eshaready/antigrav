@@ -33,3 +33,7 @@ public class JumpEvent
         currently_jumping = _currently_jumping;
     }
 }
+
+public class StarSpawnEvent { }
+
+public class CollectedEvent { }

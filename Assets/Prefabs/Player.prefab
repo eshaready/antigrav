@@ -157,6 +157,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78894fbcf51cf49ed82e9b53dce92fb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSprites:
+  - {fileID: -1477507542, guid: 5199895a740284b1c8f30c92267ec2c7, type: 3}
+  - {fileID: -707993933, guid: 5199895a740284b1c8f30c92267ec2c7, type: 3}
+  - {fileID: -1307690815, guid: 5199895a740284b1c8f30c92267ec2c7, type: 3}
+  - {fileID: 697697367, guid: 5199895a740284b1c8f30c92267ec2c7, type: 3}
+  - {fileID: -1598540428, guid: 5199895a740284b1c8f30c92267ec2c7, type: 3}
 --- !u!114 &5220363239683491986
 MonoBehaviour:
   m_ObjectHideFlags: 0

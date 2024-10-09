@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ArrowKeyMovement : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class ArrowKeyMovement : MonoBehaviour
     public bool on_ground;
     bool jumping;
     bool stopjumping;
+    public float horizontalInAirDampening = 0.9f;
 
     private void Awake()
     {
@@ -35,8 +37,11 @@ public class ArrowKeyMovement : MonoBehaviour
         }
         if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
         {
-            EventBus.Publish<JumpEvent>(new JumpEvent(false));
             stopjumping = true;
+        }
+        if (Input.GetKeyDown(KeyCode.Escape) && SceneManager.GetActiveScene().name != "Menu")
+        {
+            SceneManager.LoadScene("Menu");
         }
     }
 
@@ -84,6 +89,10 @@ public class ArrowKeyMovement : MonoBehaviour
         {
             horizontal_velocity = maxSpeed * -1;
         }
+        if (!on_ground)
+        {
+            horizontal_velocity *= horizontalInAirDampening;
+        }
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
@@ -92,6 +101,7 @@ public class ArrowKeyMovement : MonoBehaviour
         //Debug.Log("Player ran into " + collision.gameObject);
         if (collision.transform.CompareTag("Ground"))
         {
+            EventBus.Publish<JumpEvent>(new JumpEvent(false));
             on_ground = true;
             jumping = false;
         }

@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Test_Level.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: bc51d69e871c74b47985bbeda0f06dbc
+  - enabled: 1
     path: Assets/Scenes/Level 1.unity
     guid: b754538b1c63a46a58f77549b3003b64
   - enabled: 1
@@ -23,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 5.unity
     guid: dce4d25754c2f427587cda9f885b773c
+  - enabled: 1
+    path: Assets/Scenes/Level 6.unity
+    guid: bcb7c870bebc246949cd870f43510dda
   m_configObjects: {}

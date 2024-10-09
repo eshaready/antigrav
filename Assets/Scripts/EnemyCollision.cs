@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class EnemyCollision : MonoBehaviour
 {
+    public List<Sprite> deathSprites;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,10 +22,8 @@ public class EnemyCollision : MonoBehaviour
     {
         if (other.transform.CompareTag("Enemy"))
         {
-            StartCoroutine(GetHitAnimation());
-            GetComponent<ArrowKeyMovement>().on_ground = false;
             EventBus.Publish<DiedEvent>(new DiedEvent());
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            StartCoroutine(GetHitAnimation());
         }
     }
 
@@ -32,10 +31,8 @@ public class EnemyCollision : MonoBehaviour
     {
         if (collision.transform.CompareTag("Enemy"))
         {
-            StartCoroutine(GetHitAnimation());
-            GetComponent<ArrowKeyMovement>().on_ground = false;
             EventBus.Publish<DiedEvent>(new DiedEvent());
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            StartCoroutine(GetHitAnimation());
         }
     }
 
@@ -45,9 +42,14 @@ public class EnemyCollision : MonoBehaviour
         sr.color = Color.red;
         yield return new WaitForSeconds(0.1f);
         sr.color = Color.white;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = Color.white;
+
+        for (int i = 0; i < deathSprites.Count; i++)
+        {
+            yield return new WaitForSeconds(0.05f);
+            sr.sprite = deathSprites[i];
+        }
+
+        GetComponent<ArrowKeyMovement>().on_ground = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
