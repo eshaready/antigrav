@@ -37,3 +37,5 @@ public class JumpEvent
 public class StarSpawnEvent { }
 
 public class CollectedEvent { }
+
+public class MenuEvent { }

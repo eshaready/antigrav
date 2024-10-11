@@ -41,6 +41,7 @@ public class ArrowKeyMovement : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Escape) && SceneManager.GetActiveScene().name != "Menu")
         {
+            EventBus.Publish<MenuEvent>(new MenuEvent());
             SceneManager.LoadScene("Menu");
         }
     }

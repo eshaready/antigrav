@@ -10,6 +10,7 @@ public class Collector : MonoBehaviour
     int levelStars;
     Subscription<LevelCompleteEvent> goalreached;
     Subscription<DiedEvent> died;
+    Subscription<MenuEvent> menu;
 
 
     private void Awake()
@@ -30,6 +31,7 @@ public class Collector : MonoBehaviour
         DontDestroyOnLoad(this);
         goalreached = EventBus.Subscribe<LevelCompleteEvent>(AddLevelStarsToTotal);
         died = EventBus.Subscribe<DiedEvent>(DiedResetStars);
+        menu = EventBus.Subscribe<MenuEvent>(MenuResetStars);
         totalStars = 0;
         levelStars = 0;
     }
@@ -47,6 +49,11 @@ public class Collector : MonoBehaviour
     }
 
     private void DiedResetStars (DiedEvent e)
+    {
+        levelStars = 0;
+    }
+
+    private void MenuResetStars (MenuEvent e)
     {
         levelStars = 0;
     }
